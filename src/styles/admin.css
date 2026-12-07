@@ -44,8 +44,8 @@
 }
 .admin-login-head h1,
 .admin-page-header h1 {
-  margin: 6px 0 8px; font-family: var(--font-display); font-size: clamp(1.75rem, 2.5vw, 2.3rem);
-  font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--wine);
+  margin: 6px 0 8px; font-family: var(--font-display); font-size: clamp(1.75rem, 2.2vw, 2.25rem);
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--wine);
 }
 .admin-subtitle { font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
 
@@ -127,7 +127,7 @@
   padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line);
 }
 .admin-card-header h2 {
-  font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--wine);
+  font-family: var(--font-display); font-size: var(--fs-sub); font-weight: 600; color: var(--wine);
 }
 
 /* Stats */
@@ -147,7 +147,7 @@
   background: var(--petal-10); color: var(--wine);
 }
 .admin-stat-arrow { color: var(--rose); }
-.admin-stat-value { font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; line-height: 1; color: var(--wine); }
+.admin-stat-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--wine); }
 .admin-stat-label { margin-top: 8px; font-weight: 600; color: var(--ink); }
 .admin-stat-sub { margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
 .admin-security-note { display: flex; align-items: flex-start; gap: 16px; }

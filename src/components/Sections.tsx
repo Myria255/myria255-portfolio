@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight, BrainCircuit, Briefcase, Calendar, Code2, Database, Download, ExternalLink,
   FileSearch, GraduationCap, Github, Images, Lightbulb, Linkedin, Mail, MapPin, NotebookPen,
-  Phone, Radar, ScrollText, ShieldCheck, Sparkles, Star, X
+  Phone, Radar, ScrollText, ShieldCheck, Star, X
 } from "lucide-react";
 import {
   AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform, type Variants
@@ -53,50 +53,65 @@ function ToolGlyph({ icon }: { icon: ToolIcon }) {
 export function About({ t, lang, profile }: { t: Copy; lang: Lang; profile: ProfileSettings }) {
   const bio = (lang === "FR" ? profile.bio_fr : profile.bio_en) || t.about;
   const headline = lang === "FR" ? profile.headline_fr : profile.headline_en;
-  const showIdentityCard = Boolean(profile.avatar_url || profile.location || profile.full_name !== "Myria255");
 
   return (
     <section className="section about" id="about" aria-labelledby="about-title">
       <div className="about-grid">
-        <SectionHeading kicker={t.aboutLabel} title={t.aboutTitle} id="about-title" />
-        <div className="about-copy">
-          {showIdentityCard && (
-            <Reveal delay={0.05}>
-              <div className="about-identity">
-                {profile.avatar_url && (
-                  <img src={profile.avatar_url} alt={profile.full_name} className="about-avatar" loading="lazy" />
-                )}
+        <div className="about-aside">
+          <SectionHeading kicker={t.aboutLabel} title={t.aboutTitle} id="about-title" />
+
+          <Reveal delay={0.12}>
+            <div className="about-dossier">
+              <dl className="about-specs">
                 <div>
-                  <strong className="about-name">{profile.full_name}</strong>
-                  <p className="about-headline">{headline}</p>
-                  {profile.location && (
-                    <p className="about-location">
-                      <MapPin size={14} aria-hidden="true" />
-                      {profile.location}
-                    </p>
-                  )}
+                  <dt>{lang === "FR" ? "Identité" : "Identity"}</dt>
+                  <dd>{profile.full_name}</dd>
                 </div>
-              </div>
-            </Reveal>
-          )}
-          <Reveal delay={0.1}><p className="lead-xl">{bio}</p></Reveal>
-          <Reveal delay={0.2}>
-            <div className="focus-card">
-              <motion.span className="focus-icon" animate={{ rotate: [0, 12, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
-                <Sparkles size={22} strokeWidth={1.75} aria-hidden="true" />
-              </motion.span>
-              <div><strong>{t.focus}</strong><p>{t.focusText}</p></div>
+                <div>
+                  <dt>{lang === "FR" ? "Positionnement" : "Positioning"}</dt>
+                  <dd>{headline}</dd>
+                </div>
+                {profile.location && (
+                  <div>
+                    <dt>{t.locationLabel}</dt>
+                    <dd>{profile.location}</dd>
+                  </div>
+                )}
+              </dl>
             </div>
           </Reveal>
-          <Reveal delay={0.28}>
-            <h3 className="mini-label">{t.interestsLabel}</h3>
-            <ul className="interest-list">
-              {t.interests.map((item, i) => (
-                <motion.li key={item} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.05, duration: 0.5, ease }}>
-                  {item}
-                </motion.li>
-              ))}
-            </ul>
+        </div>
+
+        <div className="about-copy">
+          <Reveal delay={0.1}>
+            <p className="lead-xl">{bio}</p>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <blockquote className="editorial-principle">
+              <span className="principle-label">{t.focus}</span>
+              <p>{t.focusText}</p>
+            </blockquote>
+          </Reveal>
+
+          <Reveal delay={0.26}>
+            <div className="about-domains">
+              <h3 className="mini-label">{t.interestsLabel}</h3>
+              <ol className="interest-index">
+                {t.interests.map((item, i) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.12 + i * 0.04, duration: 0.45, ease }}
+                  >
+                    <span className="interest-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="interest-name">{item}</span>
+                  </motion.li>
+                ))}
+              </ol>
+            </div>
           </Reveal>
         </div>
       </div>

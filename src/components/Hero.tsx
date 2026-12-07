@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail, MapPin
+  ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail, MapPin
 } from "lucide-react";
 import {
   AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform
@@ -166,99 +166,107 @@ export function Hero({ t, lang, profile }: { t: Copy; lang: Lang; profile: Profi
       <motion.div className="hero-decor" style={reduce ? undefined : { y: decorY }} aria-hidden="true">
         <motion.div className="blob blob-a" style={reduce ? undefined : { x: blobX, y: blobY }} />
         <motion.div className="blob blob-b" style={reduce ? undefined : { x: artX, y: artY }} />
-        <motion.div
-          className="orbit-wrap"
-          style={reduce ? undefined : { x: artX, y: artY }}
-          initial={reduce ? false : { opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, delay: 0.25, ease }}
-        >
-          <CyberAiArt />
-        </motion.div>
       </motion.div>
 
       <motion.div className="hero-content" style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}>
-        <motion.div
-          className="hero-identity-bar"
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08, duration: 0.65, ease }}
-        >
-          <motion.span
-            className="kicker-rule"
-            initial={reduce ? false : { scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.18, duration: 0.85, ease }}
-          />
-          {profile.full_name && profile.full_name.toLowerCase() !== "myria255" && (
-            <span className="hero-identity-name">{profile.full_name}</span>
-          )}
-          <span className="hero-positioning-pill">{t.eyebrow}</span>
-        </motion.div>
-
-        <AnimatePresence mode="wait">
-          <motion.h1
-            key={lang}
-            className="hero-title"
-            id="hero-title"
-            aria-label={`${t.heroA} ${t.heroB} ${t.heroC}`}
-            exit={reduce ? undefined : { opacity: 0, y: -14, transition: { duration: 0.22 } }}
-          >
-            <TitleLine text={t.heroA} className="line-1" delay={0.18} />
-            <TitleLine text={t.heroB} className="line-2" delay={0.34} />
-            <TitleLine text={t.heroC} className="line-3" delay={0.5} />
-          </motion.h1>
-        </AnimatePresence>
-
-        <div className="hero-lower">
-          <motion.p
-            className="hero-intro"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.82, duration: 0.75, ease }}
-          >
-            {t.intro}
-          </motion.p>
-          <motion.div
-            className="hero-buttons"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.96, duration: 0.75, ease }}
-          >
-            <MagneticLink
-              className="btn btn-primary"
-              href="#journey"
-              onClick={e => {
-                e.preventDefault();
-                scrollToSection("journey");
-              }}
+        <div className="hero-split">
+          <div className="hero-text-col">
+            <motion.div
+              className="hero-identity-bar"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08, duration: 0.65, ease }}
             >
-              <span>{t.cta}</span>
-              <span className="btn-icon"><ArrowUpRight size={18} aria-hidden="true" /></span>
-            </MagneticLink>
+              <motion.span
+                className="kicker-rule"
+                initial={reduce ? false : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: 0.18, duration: 0.85, ease }}
+              />
+              {profile.full_name && profile.full_name.toLowerCase() !== "myria255" && (
+                <span className="hero-identity-name">{profile.full_name}</span>
+              )}
+              <span className="hero-positioning-pill">{t.eyebrow}</span>
+            </motion.div>
 
-            {activeCv && (
-              <button
-                type="button"
-                className="btn-cv"
-                onClick={handleCvDownload}
-                disabled={downloadingCv}
+            <AnimatePresence mode="wait">
+              <motion.h1
+                key={lang}
+                className="hero-title"
+                id="hero-title"
+                aria-label={`${t.heroA} ${t.heroB} ${t.heroC}`}
+                exit={reduce ? undefined : { opacity: 0, y: -14, transition: { duration: 0.22 } }}
               >
-                <Download size={16} aria-hidden="true" />
-                <span>{downloadingCv ? t.downloadingCv : t.downloadCv}</span>
-              </button>
-            )}
+                <TitleLine text={t.heroA} className="line-1" delay={0.18} />
+                <TitleLine text={t.heroB} className="line-2" delay={0.32} />
+                <TitleLine text={t.heroC} className="line-3" delay={0.46} />
+              </motion.h1>
+            </AnimatePresence>
 
-            <a
-              className="btn-text"
-              href="#contact"
-              onClick={e => {
-                e.preventDefault();
-                scrollToSection("contact");
-              }}
-            >
-              {t.contact}<ArrowRight size={17} aria-hidden="true" />
-            </a>
+            <div className="hero-lower">
+              <motion.p
+                className="hero-intro"
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.72, duration: 0.75, ease }}
+              >
+                {t.intro}
+              </motion.p>
+              <motion.div
+                className="hero-buttons"
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.86, duration: 0.75, ease }}
+              >
+                <MagneticLink
+                  className="btn btn-primary"
+                  href="#journey"
+                  onClick={e => {
+                    e.preventDefault();
+                    scrollToSection("journey");
+                  }}
+                >
+                  <span>{t.cta}</span>
+                  <span className="btn-icon"><ArrowUpRight size={17} aria-hidden="true" /></span>
+                </MagneticLink>
+
+                {activeCv && (
+                  <button
+                    type="button"
+                    className="btn-cv"
+                    onClick={handleCvDownload}
+                    disabled={downloadingCv}
+                  >
+                    <Download size={16} aria-hidden="true" />
+                    <span>{downloadingCv ? t.downloadingCv : t.downloadCv}</span>
+                  </button>
+                )}
+
+                <a
+                  className="btn-text"
+                  href="#contact"
+                  onClick={e => {
+                    e.preventDefault();
+                    scrollToSection("contact");
+                  }}
+                >
+                  {t.contact}<ArrowRight size={17} aria-hidden="true" />
+                </a>
+              </motion.div>
+            </div>
+          </div>
+
+          <motion.div
+            className="hero-visual-col"
+            aria-hidden="true"
+            style={reduce ? undefined : { x: artX, y: artY }}
+            initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.25, ease }}
+          >
+            <div className="hero-visual-frame">
+              <CyberAiArt />
+            </div>
           </motion.div>
         </div>
 
@@ -266,7 +274,7 @@ export function Hero({ t, lang, profile }: { t: Copy; lang: Lang; profile: Profi
           className="hero-footer-bar"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.18, duration: 0.85 }}
+          transition={{ delay: 1.05, duration: 0.8 }}
         >
           <dl className="hero-meta">
             {profile.show_availability && (
@@ -314,21 +322,6 @@ export function Hero({ t, lang, profile }: { t: Copy; lang: Lang; profile: Profi
           </div>
         </motion.div>
       </motion.div>
-
-      <motion.a
-        href="#about"
-        className="scroll-cue"
-        onClick={e => {
-          e.preventDefault();
-          scrollToSection("about");
-        }}
-        initial={reduce ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-      >
-        <span>{t.scroll}</span>
-        <span className="scroll-track" aria-hidden="true"><ArrowDown size={15} /></span>
-      </motion.a>
     </section>
   );
 }
