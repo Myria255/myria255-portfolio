@@ -5,5 +5,5 @@ export default defineConfig({
   plugins: [react()],
   // For the special repository "myria255.github.io", keep base: "/".
   // For a regular repository, change this to "/REPOSITORY_NAME/".
-  base: "/"
+  base: "/myria255-portfolio/"
 });
